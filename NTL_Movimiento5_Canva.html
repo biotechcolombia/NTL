@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Arial', sans-serif; background: #fff; }
+
+  /* ── PAGE WRAPPER ── */
+  .page {
+    width: 1080px;
+    height: 1350px;
+    background: #fff;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+  }
+
+  /* ── SHARED PALETTE ── */
+  :root {
+    --green:    #0F6E56;
+    --green-md: #1D9E75;
+    --green-lt: #E1F5EE;
+    --teal:     #5DCAA5;
+    --gray-d:   #444441;
+    --gray-m:   #888780;
+    --gray-l:   #F4F3EF;
+    --amber-lt: #FAEEDA;
+    --amber:    #BA7517;
+    --blue-lt:  #E6F1FB;
+    --blue:     #185FA5;
+    --white:    #FFFFFF;
+  }
+
+  /* ── TYPOGRAPHY ── */
+  .label      { font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  .h-xl       { font-size: 36px; font-weight: 700; line-height: 1.1; color: #111; }
+  .h-lg       { font-size: 22px; font-weight: 700; line-height: 1.2; color: #111; }
+  .h-md       { font-size: 15px; font-weight: 700; line-height: 1.3; }
+  .body       { font-size: 12px; line-height: 1.55; color: var(--gray-d); }
+  .small      { font-size: 10.5px; line-height: 1.5; color: var(--gray-d); }
+  .tiny       { font-size: 9.5px; line-height: 1.4; color: var(--gray-m); }
+
+  /* ── SHARED COMPONENTS ── */
+  .tag {
+    display: inline-block;
+    font-size: 9px; font-weight: 700; letter-spacing: .07em;
+    text-transform: uppercase;
+    padding: 3px 9px; border-radius: 20px;
+    background: var(--green-lt); color: var(--green);
+  }
+  .tag.blue  { background: var(--blue-lt);  color: var(--blue); }
+  .tag.amber { background: var(--amber-lt); color: var(--amber); }
+  .tag.gray  { background: #EBEBEB; color: #555; }
+
+  .accent-bar {
+    width: 3px; background: var(--green-md);
+    border-radius: 2px; flex-shrink: 0;
+  }
+
+  /* ══════════════════════════════════════════════════════
+     PAGE 1 — SISTEMA CORRECTIONS
+  ══════════════════════════════════════════════════════ */
+  #p1 { background: #fff; }
+
+  /* top stripe */
+  #p1 .top-stripe {
+    position: absolute; top: 0; left: 0; right: 0; height: 6px;
+    background: linear-gradient(90deg, var(--green) 0%, var(--teal) 100%);
+  }
+
+  #p1 .header {
+    position: absolute; top: 26px; left: 52px; right: 52px;
+  }
+  #p1 .header .eyebrow { color: var(--green-md); }
+  #p1 .header .title   { margin-top: 4px; }
+  #p1 .header .sub     { margin-top: 8px; font-size: 12.5px; color: var(--gray-m); max-width: 600px; }
+
+  /* pull quote strip */
+  #p1 .pull {
+    position: absolute; top: 166px; left: 52px; right: 52px;
+    background: var(--green-lt);
+    border-left: 4px solid var(--green-md);
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+  }
+  #p1 .pull p { font-size: 12px; font-style: italic; color: var(--green); line-height: 1.5; }
+
+  /* sys cards grid — 2 × 2 */
+  #p1 .cards {
+    position: absolute; top: 248px; left: 52px; right: 52px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 14px;
+  }
+
+  #p1 .sys-card {
+    background: #FAFAFA;
+    border: 1px solid #E8E8E8;
+    border-radius: 12px;
+    padding: 18px 18px 16px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  #p1 .sys-card .num {
+    font-size: 30px; font-weight: 700; color: var(--green-lt);
+    line-height: 1; position: absolute; right: 14px; top: 12px;
+  }
+  #p1 .sys-card-inner { position: relative; }
+
+  #p1 .sys-card .sys-title { font-size: 13px; font-weight: 700; color: var(--green); margin-bottom: 6px; }
+  #p1 .ba {
+    display: grid; grid-template-columns: 1fr 18px 1fr; gap: 0; align-items: center;
+  }
+  #p1 .ba-box {
+    background: #fff; border: 1px solid #E0E0E0; border-radius: 7px;
+    padding: 8px 10px;
+  }
+  #p1 .ba-box .ba-lbl { font-size: 8.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; margin-bottom: 3px; }
+  #p1 .ba-box.before .ba-lbl { color: #999; }
+  #p1 .ba-box.after  .ba-lbl { color: var(--green); }
+  #p1 .ba-box.after  { background: var(--green-lt); border-color: #9FE1CB; }
+  #p1 .ba-box p { font-size: 9.5px; line-height: 1.4; color: #444; }
+  #p1 .ba-arrow { text-align: center; font-size: 14px; color: var(--green-md); font-weight: 700; }
+
+  #p1 .impl {
+    background: #fff; border-left: 3px solid var(--green-md); padding: 7px 10px;
+    border-radius: 0 6px 6px 0;
+  }
+  #p1 .impl .impl-lbl { font-size: 8px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--green); margin-bottom: 2px; }
+  #p1 .impl p { font-size: 9.5px; line-height: 1.4; color: #555; }
+
+  /* bottom tag row */
+  #p1 .footer-tags {
+    position: absolute; bottom: 28px; left: 52px; right: 52px;
+    display: flex; gap: 8px; align-items: center;
+    border-top: 1px solid #EEE; padding-top: 14px;
+  }
+  #p1 .footer-tags .page-num { font-size: 10px; color: var(--gray-m); margin-left: auto; }
+
+
+  /* ══════════════════════════════════════════════════════
+     PAGE 2 — VERTICAL × BIOREGIÓN
+  ══════════════════════════════════════════════════════ */
+  #p2 { background: #fff; }
+  #p2 .top-stripe {
+    position: absolute; top: 0; left: 0; right: 0; height: 6px;
+    background: linear-gradient(90deg, var(--green) 0%, var(--teal) 100%);
+  }
+  #p2 .header {
+    position: absolute; top: 26px; left: 52px; right: 52px;
+  }
+  #p2 .header .eyebrow { color: var(--green-md); }
+  #p2 .header .title { margin-top: 4px; }
+  #p2 .header .sub { margin-top: 8px; font-size: 12px; color: var(--gray-m); max-width: 660px; }
+
+  #p2 .v-grid {
+    position: absolute; top: 178px; left: 52px; right: 52px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  #p2 .v-card {
+    border-radius: 12px; padding: 16px 18px;
+    border: 1px solid transparent;
+  }
+  #p2 .v-card.bosques { background: var(--green-lt); border-color: #9FE1CB; }
+  #p2 .v-card.azul    { background: var(--blue-lt);  border-color: #B5D4F4; }
+  #p2 .v-card.regen   { background: var(--amber-lt); border-color: #FAC775; }
+
+  #p2 .v-card .v-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  #p2 .v-card .v-icon {
+    width: 34px; height: 34px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px; flex-shrink: 0;
+  }
+  #p2 .v-card.bosques .v-icon { background: rgba(15,110,86,.15); }
+  #p2 .v-card.azul    .v-icon { background: rgba(24,95,165,.15); }
+  #p2 .v-card.regen   .v-icon { background: rgba(186,117,23,.15); }
+
+  #p2 .v-card .v-title { font-size: 14px; font-weight: 700; }
+  #p2 .v-card.bosques .v-title { color: var(--green); }
+  #p2 .v-card.azul    .v-title { color: var(--blue); }
+  #p2 .v-card.regen   .v-title { color: var(--amber); }
+
+  #p2 .v-card .v-geo { font-size: 10px; color: var(--gray-m); margin-top: 1px; }
+
+  #p2 .v-card .thesis {
+    font-size: 10.5px; font-style: italic; font-weight: 600;
+    line-height: 1.45; margin-bottom: 8px; padding-bottom: 8px;
+    border-bottom: 1px solid rgba(0,0,0,.08);
+  }
+  #p2 .v-card.bosques .thesis { color: var(--green); }
+  #p2 .v-card.azul    .thesis { color: var(--blue); }
+  #p2 .v-card.regen   .thesis { color: var(--amber); }
+
+  #p2 .v-card .v-bullets { display: flex; flex-direction: column; gap: 4px; }
+  #p2 .v-card .v-bullet  { display: flex; gap: 7px; font-size: 10px; line-height: 1.4; color: #444; }
+  #p2 .v-card .v-dot     { color: var(--green-md); font-size: 12px; line-height: 1; flex-shrink: 0; margin-top: 1px; }
+  #p2 .v-card.azul    .v-dot { color: var(--blue); }
+  #p2 .v-card.regen   .v-dot { color: var(--amber); }
+
+  /* 4 conditions strip */
+  #p2 .conditions {
+    position: absolute; bottom: 28px; left: 52px; right: 52px;
+  }
+  #p2 .conditions .cond-title {
+    font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em;
+    color: var(--gray-m); margin-bottom: 10px;
+    border-top: 1px solid #EEE; padding-top: 12px;
+  }
+  #p2 .cond-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+  }
+  #p2 .cond-pill {
+    background: var(--gray-l); border-radius: 8px; padding: 9px 11px;
+    display: flex; flex-direction: column; gap: 3px;
+  }
+  #p2 .cond-pill .cond-num { font-size: 18px; font-weight: 700; color: var(--green-lt); line-height: 1; }
+  #p2 .cond-pill .cond-name { font-size: 10px; font-weight: 700; color: var(--green); line-height: 1.2; }
+  #p2 .cond-pill .cond-text { font-size: 9px; color: #666; line-height: 1.35; margin-top: 2px; }
+
+
+  /* ══════════════════════════════════════════════════════
+     PAGE 3 — MATRIX
+  ══════════════════════════════════════════════════════ */
+  #p3 { background: #fff; }
+  #p3 .top-stripe {
+    position: absolute; top: 0; left: 0; right: 0; height: 6px;
+    background: linear-gradient(90deg, var(--green) 0%, var(--teal) 100%);
+  }
+  #p3 .header {
+    position: absolute; top: 26px; left: 52px; right: 52px;
+  }
+  #p3 .header .eyebrow { color: var(--green-md); }
+  #p3 .header .title { margin-top: 4px; }
+  #p3 .header .sub { margin-top: 6px; font-size: 11.5px; color: var(--gray-m); }
+
+  #p3 .matrix-wrap {
+    position: absolute; top: 152px; left: 52px; right: 52px;
+    bottom: 60px;
+    overflow: hidden;
+  }
+
+  #p3 table {
+    width: 100%; border-collapse: collapse; font-size: 9px;
+    table-layout: fixed;
+  }
+  #p3 colgroup col:nth-child(1) { width: 14%; }
+  #p3 colgroup col:nth-child(2) { width: 11%; }
+  #p3 colgroup col:nth-child(3) { width: 13%; }
+  #p3 colgroup col:nth-child(4) { width: 34%; }
+  #p3 colgroup col:nth-child(5) { width: 28%; }
+
+  #p3 thead th {
+    background: var(--green); color: #fff;
+    font-size: 8.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+    padding: 7px 8px; text-align: left; vertical-align: bottom;
+    border: 1px solid rgba(255,255,255,.2);
+  }
+  #p3 tbody tr:nth-child(even) td { background: #F7FBFA; }
+  #p3 tbody tr:nth-child(odd)  td { background: #fff; }
+  #p3 tbody td {
+    padding: 6px 8px; vertical-align: top;
+    font-size: 9px; line-height: 1.4; color: #333;
+    border: 1px solid #E8E8E8;
+  }
+  #p3 tbody td.proj { font-weight: 700; color: var(--green); }
+  #p3 tbody td.bio  { color: var(--gray-m); font-size: 8.5px; }
+  #p3 tbody td.sys  { font-style: italic; color: #555; }
+  #p3 .v-tag {
+    display: inline-block; font-size: 7.5px; font-weight: 700;
+    padding: 1px 5px; border-radius: 4px; margin-bottom: 2px;
+  }
+  #p3 .v-bosques { background: var(--green-lt); color: var(--green); }
+  #p3 .v-azul    { background: var(--blue-lt);  color: var(--blue); }
+  #p3 .v-regen   { background: var(--amber-lt); color: var(--amber); }
+  #p3 .v-gov     { background: #F3E8FF; color: #6B21A8; }
+
+  #p3 .footer-note {
+    position: absolute; bottom: 14px; left: 52px; right: 52px;
+    font-size: 8.5px; color: var(--gray-m); border-top: 1px solid #EEE; padding-top: 8px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════
+     PAGE 1 — CUATRO CORRECCIONES DE RUMBO
+══════════════════════════════════════════════════════ -->
+<div class="page" id="p1" data-document-role="page" data-label="Correcciones de rumbo — lo que los sistemas enseñaron">
+  <div class="top-stripe"></div>
+
+  <div class="header">
+    <div class="label eyebrow">NaturaTech LAC · Ciclo 1 · Movimiento 5</div>
+    <div class="h-xl title">Lo que los sistemas<br>territoriales nos enseñaron</div>
+    <div class="sub">El portafolio fue diseñado con lógica biorregional y sistémica desde el inicio. Esto es lo que el territorio corrigió — leído desde los sistemas, no desde proyectos aislados.</div>
+  </div>
+
+  <div class="pull">
+    <p>"El cuello de botella rara vez es la tecnología. Es la confianza, la gobernanza y la madurez del instrumento de mercado." — Patrón transversal del portafolio, ciclo 1.</p>
+  </div>
+
+  <div class="cards">
+
+    <!-- CARD 1 -->
+    <div class="sys-card">
+      <div class="sys-card-inner">
+        <div class="sys-title">01 · Finanzas de biodiversidad</div>
+        <div class="ba">
+          <div class="ba-box before">
+            <div class="ba-lbl">Supuesto</div>
+            <p>Un instrumento bien diseñado genera demanda si el activo tiene valor real.</p>
+          </div>
+          <div class="ba-arrow">→</div>
+          <div class="ba-box after">
+            <div class="ba-lbl">Lo que mostró el portafolio</div>
+            <p>La 1ª emisión (Pachamama) construyó confianza. Solo esa confianza hizo posible la 2ª (USD 71.413,50).</p>
+          </div>
+        </div>
+        <div class="impl" style="margin-top:8px">
+          <div class="impl-lbl">Para financiadores</div>
+          <p>El primer desembolso en instrumentos bioculturales es inversión en gobernanza. Evaluar la 1ª fase con métricas de la 2ª es un error de diseño del financiador.</p>
+        </div>
+        <div style="margin-top:8px; display:flex; gap:5px;">
+          <span class="tag">Amazonía</span>
+          <span class="tag">Bosques</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="sys-card">
+      <div class="sys-card-inner">
+        <div class="sys-title">02 · Datos de naturaleza y dMRV</div>
+        <div class="ba">
+          <div class="ba-box before">
+            <div class="ba-lbl">Supuesto</div>
+            <p>La tecnología más precisa convierte en adopción comunitaria automáticamente.</p>
+          </div>
+          <div class="ba-arrow">→</div>
+          <div class="ba-box after">
+            <div class="ba-lbl">Lo que mostró el portafolio</div>
+            <p>Con 98% precisión, el ejido de San Crisanto tenía 70% brecha de confianza. La soberanía de datos precede a su utilidad.</p>
+          </div>
+        </div>
+        <div class="impl" style="margin-top:8px">
+          <div class="impl-lbl">Para financiadores</div>
+          <p>Los proyectos de dMRV requieren una fase de gobernanza de datos antes de la fase técnica. Ese costo no es overhead — es el activo principal.</p>
+        </div>
+        <div style="margin-top:8px; display:flex; gap:5px;">
+          <span class="tag">Caribe</span>
+          <span class="tag">Amazonía</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="sys-card">
+      <div class="sys-card-inner">
+        <div class="sys-title">03 · Gobernanza biocultural</div>
+        <div class="ba">
+          <div class="ba-box before">
+            <div class="ba-lbl">Supuesto</div>
+            <p>Los indicadores bioculturales son un componente de validación social del protocolo técnico.</p>
+          </div>
+          <div class="ba-arrow">→</div>
+          <div class="ba-box after">
+            <div class="ba-lbl">Lo que mostró el portafolio</div>
+            <p>Awake: 91% del valor del territorio es no-económico. Yakum: la cosmovisión ES el protocolo, no el contexto.</p>
+          </div>
+        </div>
+        <div class="impl" style="margin-top:8px">
+          <div class="impl-lbl">Para financiadores</div>
+          <p>La gobernanza biocultural no es una concesión ética: es una ventaja competitiva del instrumento y su mayor activo de largo plazo.</p>
+        </div>
+        <div style="margin-top:8px; display:flex; gap:5px;">
+          <span class="tag">Amazonía</span>
+          <span class="tag">Andes</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 4 -->
+    <div class="sys-card">
+      <div class="sys-card-inner">
+        <div class="sys-title">04 · Empresas regenerativas y economía azul</div>
+        <div class="ba">
+          <div class="ba-box before">
+            <div class="ba-lbl">Supuesto</div>
+            <p>La certificación adecuada convierte el modelo correcto en mercado.</p>
+          </div>
+          <div class="ba-arrow">→</div>
+          <div class="ba-box after">
+            <div class="ba-lbl">Lo que mostró el portafolio</div>
+            <p>Savimbo: certificación de viveros inviable. Pivote a micropagos directos. SOBERAO: narrativa de soberanía = activo más valioso.</p>
+          </div>
+        </div>
+        <div class="impl" style="margin-top:8px">
+          <div class="impl-lbl">Para financiadores</div>
+          <p>Capital de 12 meses destruye valor en este contexto. SOBERAO al 85-90% de infraestructura recién comienza a operar.</p>
+        </div>
+        <div style="margin-top:8px; display:flex; gap:5px;">
+          <span class="tag">Chocó</span>
+          <span class="tag">Andes</span>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /cards -->
+
+  <div class="footer-tags">
+    <span class="tag">Finanzas biodiversidad</span>
+    <span class="tag">dMRV</span>
+    <span class="tag">Gobernanza biocultural</span>
+    <span class="tag">Economía azul</span>
+    <span class="page-num">1 / 3</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     PAGE 2 — VERTICALES × BIORREGIONES
+══════════════════════════════════════════════════════ -->
+<div class="page" id="p2" data-document-role="page" data-label="La financiación se especializa por territorio">
+  <div class="top-stripe"></div>
+
+  <div class="header">
+    <div class="label eyebrow">Movimiento 5B · Tesis de inversión emergentes</div>
+    <div class="h-xl title">La financiación se especializa<br>por territorio</div>
+    <div class="sub">No existe un instrumento universal de biodiversidad. La biorregión, la vertical y las condiciones de gobernanza territorial definen qué tipo de capital funciona, en qué secuencia y con qué horizonte.</div>
+  </div>
+
+  <div class="v-grid">
+
+    <div class="v-card bosques">
+      <div class="v-header">
+        <div class="v-icon">🌳</div>
+        <div>
+          <div class="v-title">Cuidado de bosques</div>
+          <div class="v-geo">Amazonía · Ecuador · Perú · Colombia</div>
+        </div>
+      </div>
+      <div class="thesis">"El capital en bosques amazónicos tiene retorno solo si financia primero el protocolo de gobernanza — y acepta que ese protocolo no puede diseñarse desde afuera."</div>
+      <div class="v-bullets">
+        <div class="v-bullet"><span class="v-dot">→</span><span>Confianza comunitaria debe preceder al instrumento. 1ª ronda construye confianza; 2ª la monetiza. Comprimir fases es la causa más frecuente de fracaso. (Pachamama)</span></div>
+        <div class="v-bullet"><span class="v-dot">→</span><span>Indicadores bioculturales co-diseñados con ancianos hacen el instrumento más robusto y más difícil de replicar sin consentimiento. (Yakum)</span></div>
+        <div class="v-bullet"><span class="v-dot">→</span><span>Cogestión indígena-estatal: 402.336 ha con 39 protectores indígenas más eficiente que cualquier modelo centralizado. (Amarakaeri)</span></div>
+      </div>
+    </div>
+
+    <div class="v-card azul">
+      <div class="v-header">
+        <div class="v-icon">🌊</div>
+        <div>
+          <div class="v-title">Bioeconomía azul</div>
+          <div class="v-geo">Caribe · Chocó · Reserva Seaflower · Golfo de Tribugá</div>
+        </div>
+      </div>
+      <div class="thesis">"Los activos azules requieren un ciclo de evidencia científica antes del instrumento financiero — y esa evidencia solo es creíble si las comunidades son productoras, no receptoras, de los datos."</div>
+      <div class="v-bullets">
+        <div class="v-bullet"><span class="v-dot" style="color:var(--blue)">→</span><span>Diagnóstico de baja cobertura de coral (Seaflower) no fue fracaso — fue el hallazgo más valioso. La ciencia sorpresiva vale más que la confirmatoria.</span></div>
+        <div class="v-bullet"><span class="v-dot" style="color:var(--blue)">→</span><span>Resignificación de SOBERAO: narrativa de soberanía biocultural es el activo más valioso, más que la infraestructura física. No aparece en ningún KPI estándar.</span></div>
+        <div class="v-bullet"><span class="v-dot" style="color:var(--blue)">→</span><span>Monitoreo de ballenas (13ª temporada) genera evidencia para política pública que ningún actor privado produce. Requiere capital filantrópico de largo plazo.</span></div>
+      </div>
+    </div>
+
+    <div class="v-card regen">
+      <div class="v-header">
+        <div class="v-icon">🌱</div>
+        <div>
+          <div class="v-title">Agricultura regenerativa</div>
+          <div class="v-geo">Andes · Bosque seco · Multi-país</div>
+        </div>
+      </div>
+      <div class="thesis">"La agri-regenerativa falla cuando replica instrumentos de carbono. Necesita instrumentos propios: más directos al productor, con horizontes más cortos y gobernanza sin intermediarios extractivos."</div>
+      <div class="v-bullets">
+        <div class="v-bullet"><span class="v-dot" style="color:var(--amber)">→</span><span>Certificación de viveros inviable a pequeña escala. Micropago por supervivencia verificada de árboles es más equitativo y resistente a intermediarios. 71% mujeres y jóvenes. (Savimbo)</span></div>
+        <div class="v-bullet"><span class="v-dot" style="color:var(--amber)">→</span><span>La especie ancla correcta (chumbimbo) puede ser simultáneamente la solución ecológica y el modelo de negocio. Selección de especie = decisión de diseño financiero. (Nativas)</span></div>
+        <div class="v-bullet"><span class="v-dot" style="color:var(--amber)">→</span><span>Comunidades adoptan Industria 4.0 más rápido de lo esperado si está culturalmente contextualizado: 1.708 capacitados (+3.316%). La brecha era de pertinencia, no de capacidad. (REGEN)</span></div>
+      </div>
+    </div>
+
+  </div><!-- /v-grid -->
+
+  <div class="conditions">
+    <div class="cond-title">Cuatro condiciones para que el capital funcione en estos territorios</div>
+    <div class="cond-grid">
+      <div class="cond-pill">
+        <div class="cond-num">01</div>
+        <div class="cond-name">Secuencia,<br>no simultaneidad</div>
+        <div class="cond-text">Gobernanza → instrumento → mercado. Comprimir destruye valor.</div>
+      </div>
+      <div class="cond-pill">
+        <div class="cond-num">02</div>
+        <div class="cond-name">Soberanía de datos<br>como precondición</div>
+        <div class="cond-text">La comunidad debe ser dueña de los datos antes de reportar al financiador.</div>
+      </div>
+      <div class="cond-pill">
+        <div class="cond-num">03</div>
+        <div class="cond-name">Capital paciente<br>de verdad</div>
+        <div class="cond-text">18 meses es insuficiente. SOBERAO al 85-90% recién opera.</div>
+      </div>
+      <div class="cond-pill">
+        <div class="cond-num">04</div>
+        <div class="cond-name">La biorregión<br>define el instrumento</div>
+        <div class="cond-text">Amazonia ≠ Caribe ≠ Pacífico. Adaptación profunda es condición, no granularidad.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     PAGE 3 — MATRIX 14 PROJECTS
+══════════════════════════════════════════════════════ -->
+<div class="page" id="p3" data-document-role="page" data-label="Matriz de aprendizajes — 14 demostradores">
+  <div class="top-stripe"></div>
+
+  <div class="header">
+    <div class="label eyebrow">Movimiento 5C · Evidencia del portafolio completo</div>
+    <div class="h-xl title">Matriz de aprendizajes<br>— los 14 demostradores</div>
+    <div class="sub">Leídos desde el sistema, no desde el proyecto. La biorregión y la vertical definen el tipo de capital que funciona.</div>
+  </div>
+
+  <div class="matrix-wrap">
+    <table>
+      <colgroup>
+        <col/><col/><col/><col/><col/>
+      </colgroup>
+      <thead>
+        <tr>
+          <th>Demostrador</th>
+          <th>Biorregión</th>
+          <th>Sistema / vertical</th>
+          <th>Aprendizaje sistémico clave</th>
+          <th>Para financiadores</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="proj">Estrategia Biocultural del Jaguar</td>
+          <td class="bio">Amazonía · Ecuador</td>
+          <td><span class="v-tag v-bosques">Bosques</span><br>Finanzas biodiversidad</td>
+          <td>1ª emisión construyó confianza; solo esa confianza hizo posible la 2ª (USD 71.413,50). No existe atajo entre gobernanza e instrumento.</td>
+          <td>1er desembolso = inversión en gobernanza. Evaluar fase 1 con métricas de fase 2 es error de diseño.</td>
+        </tr>
+        <tr>
+          <td class="proj">Yakum &amp; Nación Siekopai</td>
+          <td class="bio">Amazonía · Ecuador</td>
+          <td><span class="v-tag v-gov">Gobernanza</span><br>Finanzas biodiversidad</td>
+          <td>Ceremonias y uso del idioma Siekopai integrados al protocolo ERA. La cosmovisión ES el protocolo.</td>
+          <td>Proyectos con cosmovisión integrada requieren más tiempo inicial — y generan activos más duraderos.</td>
+        </tr>
+        <tr>
+          <td class="proj">ECA Amarakaeri</td>
+          <td class="bio">Amazonía · Perú</td>
+          <td><span class="v-tag v-bosques">Bosques</span><br>dMRV · Gobernanza</td>
+          <td>402.336 ha con 39 protectores indígenas. Cogestión indígena-estatal más eficiente que cualquier modelo centralizado.</td>
+          <td>El saber territorial no sustituye la tecnología: la complementa reduciendo costos de transacción.</td>
+        </tr>
+        <tr>
+          <td class="proj">Red Biomonitoreo Awake</td>
+          <td class="bio">Amazonía · Andes · Chocó</td>
+          <td><span class="v-tag v-bosques">Bosques</span><br>Datos de naturaleza</td>
+          <td>91% del valor del territorio es ecológico, social y espiritual. Solo 9% económico directo.</td>
+          <td>Instrumentos que capturan solo el 9% económico están midiendo la parte menos importante del activo.</td>
+        </tr>
+        <tr>
+          <td class="proj">Savimbo</td>
+          <td class="bio">Amazonía · Andes · Multi</td>
+          <td><span class="v-tag v-regen">Agri. regen.</span><br>Finanzas biodiversidad</td>
+          <td>Certificación inviable. Pivote a micropagos directos eliminó intermediarios extractivos. 71% mujeres y jóvenes.</td>
+          <td>Capital de 12 meses destruye valor. El liderazgo femenino es señal de eficiencia del modelo, no métrica de diversidad.</td>
+        </tr>
+        <tr>
+          <td class="proj">REGEN FabLab</td>
+          <td class="bio">Amazonía · Perú</td>
+          <td><span class="v-tag v-regen">Agri. regen.</span><br>Bioeconomía</td>
+          <td>1.708 capacitados (+3.316%). Comunidades adoptan Industria 4.0 rápido cuando está culturalmente contextualizado.</td>
+          <td>La brecha de adopción no es de capacidad: es de pertinencia cultural. Diseño cultural = inversión, no costo.</td>
+        </tr>
+        <tr>
+          <td class="proj">Landprint &amp; Cacau Amazônia</td>
+          <td class="bio">Amazonía · Brasil</td>
+          <td><span class="v-tag v-bosques">Bosques</span><br>dMRV</td>
+          <td>Transformar datos en papel en sistema auditable es en sí mismo un resultado. La legibilidad del dato precede al instrumento.</td>
+          <td>Gobernanza de datos antes de fase técnica. Ese costo no es overhead — es el activo principal.</td>
+        </tr>
+        <tr>
+          <td class="proj">TAC Nuquí / SOBERAO</td>
+          <td class="bio">Chocó · Colombia</td>
+          <td><span class="v-tag v-azul">Azul</span><br>Gobernanza territorial</td>
+          <td>Narrativa de soberanía biocultural es el activo más valioso del ciclo. Identidad biocultural → activo económico.</td>
+          <td>18 meses es insuficiente. Al 85-90% de infraestructura, recién comienza a operar. Capital que sale al mes 19 destruye evidencia.</td>
+        </tr>
+        <tr>
+          <td class="proj">Fundación Macuáticos</td>
+          <td class="bio">Chocó · Tribugá · Colombia</td>
+          <td><span class="v-tag v-azul">Azul</span><br>Datos de naturaleza</td>
+          <td>Correlación ruido-cortisol en ballenas: evidencia para política pública que ningún actor privado produce. 13ª temporada.</td>
+          <td>Ciertos activos solo se generan con capital filantrópico de largo plazo. Forzar lógica de retorno elimina la evidencia que habilita mercados futuros.</td>
+        </tr>
+        <tr>
+          <td class="proj">Seaflower Wise</td>
+          <td class="bio">Caribe · San Andrés</td>
+          <td><span class="v-tag v-azul">Azul</span><br>Finanzas biodiversidad</td>
+          <td>Diagnóstico de baja cobertura de coral donde se esperaba estabilidad: hallazgo científico más valioso, no fracaso.</td>
+          <td>Financiadores que penalizan hallazgos inesperados generan incentivos para ocultarlos. La ciencia sorpresiva es más valiosa.</td>
+        </tr>
+        <tr>
+          <td class="proj">Understory &amp; San Crisanto</td>
+          <td class="bio">Caribe · Yucatán · México</td>
+          <td><span class="v-tag v-azul">Azul</span><br>dMRV</td>
+          <td>98% precisión vs. manual, pero 70% brecha de confianza. Soberanía de datos precede a la utilidad del dato.</td>
+          <td>4 plataformas en español en manos de la comunidad más transformadoras que la precisión del instrumento.</td>
+        </tr>
+        <tr>
+          <td class="proj">FundeMar — MARE-RD</td>
+          <td class="bio">Caribe · Rep. Dominicana</td>
+          <td><span class="v-tag v-azul">Azul</span><br>Datos de naturaleza</td>
+          <td>Crowdfunding científico (USD 8.000) validó mecanismo alternativo en Caribe. Pequeño en monto, grande como prueba de concepto.</td>
+          <td>Capital catalítico habilita la primera validación de demanda de mecanismos alternativos antes de escalar.</td>
+        </tr>
+        <tr>
+          <td class="proj">ASMUCACD / Paz y Flora</td>
+          <td class="bio">Andes-Amazonía · Colombia</td>
+          <td><span class="v-tag v-gov">Gobernanza</span><br>Datos de naturaleza</td>
+          <td>84 mujeres empoderadas sostienen procesos donde otros actores abandonan. Liderazgo femenino como eficiencia del modelo.</td>
+          <td>Liderazgo femenino = señal de sostenibilidad post-financiamiento, no solo indicador de inclusión.</td>
+        </tr>
+        <tr>
+          <td class="proj">Nativas &amp; EcoHome</td>
+          <td class="bio">Andes · Bosque seco · Colombia</td>
+          <td><span class="v-tag v-regen">Agri. regen.</span><br>Finanzas biodiversidad</td>
+          <td>Sapindus saponaria: la especie ancla puede ser simultáneamente solución ecológica y modelo de negocio.</td>
+          <td>Instrumento de mercado debe co-diseñarse con la especie — no llegar después del diseño técnico.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="footer-note">
+    Fuente: Fichas de demostrador, notas de seguimiento y reportes de cierre. NaturaTech LAC Studio, abril 2026. Los aprendizajes son del Studio como plataforma — no evaluaciones individuales de los equipos.
+    &nbsp;&nbsp;|&nbsp;&nbsp; 3 / 3
+  </div>
+</div>
+
+</body>
+</html>
